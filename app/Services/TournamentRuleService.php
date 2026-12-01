@@ -36,11 +36,11 @@ class TournamentRuleService
         $secondPlace = round($netPrizePool * 0.30, 2);
 
         return [
-            'gross_total' => $grossTotal,
-            'platform_fee' => $platformFee,
+            'gross_total'    => $grossTotal,
+            'platform_fee'   => $platformFee,
             'net_prize_pool' => $netPrizePool,
-            'first_place' => $firstPlace,
-            'second_place' => $secondPlace
+            'first_place'    => $firstPlace,
+            'second_place'   => $secondPlace
         ];
     }
 
