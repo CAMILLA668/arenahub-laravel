@@ -16,9 +16,9 @@ test('calcula_taxa_de_inscricao', function () {
 
     $calcularArrecadacao = $inscricao->calculatePrizeDistribution(50.00, 8);
 
-    $this->assertEquals(400.00, $calcularArrecadacao->gross_total);
-    $this->assertEquals(40.00, $calcularArrecadacao->platform_fee);
-    $this->assertEquals(360.00, $calcularArrecadacao->net_prize_pool);
-    $this->assertEquals(252.00, $calcularArrecadacao->first_place);
-    $this->assertEquals(108.00, $calcularArrecadacao->second_place);
+    $this->assertEquals(400.00, $calcularArrecadacao['gross_total']);
+    $this->assertEquals(40.00, $calcularArrecadacao['platform_fee']);
+    $this->assertEquals(360.00, $calcularArrecadacao['net_prize_pool']);
+    $this->assertEquals(252.00, $calcularArrecadacao['first_place']);
+    $this->assertEquals(108.00, $calcularArrecadacao['second_place']);
 });
