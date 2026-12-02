@@ -22,15 +22,15 @@ class TournamentController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'title' => ['required', 'string', 'min:5', 'max:120'],
-            'game' => ['required', 'string', 'max:60'],
-            'format' => ['required', 'in:1v1,2v2,5v5'],
-            'max_teams' => ['required', 'integer', 'min:2', 'max:64'],
-            'entry_fee' => ['required', 'numeric', 'min:0'],
+            'title'        => ['required', 'string', 'min:5', 'max:120'],
+            'game'         => ['required', 'string', 'max:60'],
+            'format'       => ['required', 'in:1v1,2v2,5v5'],
+            'max_teams'    => ['required', 'integer', 'min:2', 'max:64'],
+            'entry_fee'    => ['required', 'numeric', 'min:0'],
             'organizer_id' => ['required', 'exists:users,id'],
         ]);
         $tournament = Tournament::create([
-            ...$validated,
+            $validated,
             'status' => 'aberto',
         ]);
         return redirect()
