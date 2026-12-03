@@ -15,10 +15,12 @@ class TournamentController extends Controller
             ->get();
         return view('tournaments.index', compact('tournaments'));
     }
+    
     public function create(): View
     {
         return view('tournaments.create');
     }
+    
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -29,25 +31,28 @@ class TournamentController extends Controller
             'entry_fee'    => ['required', 'numeric', 'min:0'],
             'organizer_id' => ['required', 'exists:users,id'],
         ]);
+        
         $tournament = Tournament::create([
-            $validated,
+            ...$validated,
             'status' => 'aberto',
         ]);
         return redirect()
             ->route('tournaments.show', $tournament)
             ->with('success', 'Torneio criado com sucesso.');
     }
+    
     public function show(Tournament $tournament, TournamentRulesService $rulesService): View
     {
         $tournament->load(['organizer', 'registrations.team']);
         $confirmedCount = $tournament->registrations
-            ->where('status', 'confirmada')
+            ->where('status', 'confirmada');
             $prizeDistribution = $rulesService->calculatePrizeDistribution(
             (float) $tournament->entry_fee,
             $confirmedCount
         );
         return view('tournaments.show', compact('tournament', 'prizeDistribution'));
     }
+    
     public function updateStatus(Request $request, Tournament $tournament): RedirectResponse
     {
         $validated = $request->validate([
